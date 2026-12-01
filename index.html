@@ -256,7 +256,7 @@ function renderProjects(){
 }
 function show(i){
   let p=projects[i];
-  document.getElementById('detailContent').innerHTML=`<div class="tag">${esc(p.org)} · ${esc(p.category)}</div><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p><h3>My contribution</h3><ul>${p.contributions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Project visuals</h3><div class="gallery${p.title==='3D-Printed Wind Chime'?' wind-chime-gallery':''}">${p.gallery.map(g=>`<figure>${g.src?`<img src="${esc(g.src)}" alt="${esc(g.caption)}">`:`<div class="slot">Add approved image here</div>`}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>${p.skills.length?`<h3>Skills applied</h3><div class="skills">${p.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}`;
+  document.getElementById('detailContent').innerHTML=`<div class="tag">${esc(p.org)} · ${esc(p.category)}</div><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p><h3>My contribution</h3><ul>${p.contributions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.skills.length?`<h3>Skills applied</h3><div class="skills">${p.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<h3>Project visuals</h3><div class="gallery${p.title==='3D-Printed Wind Chime'?' wind-chime-gallery':''}">${p.gallery.map(g=>`<figure>${g.src?`<img src="${esc(g.src)}" alt="${esc(g.caption)}">`:`<div class="slot">Add approved image here</div>`}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>`;
   document.getElementById('detail').showModal();
 }
 document.getElementById('close').onclick=()=>document.getElementById('detail').close();
