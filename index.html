@@ -158,7 +158,7 @@ dialog{border:1px solid #444;border-radius:10px;width:min(850px,94vw);max-height
 .aero-detail .aero-intro{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}.aero-detail .aero-intro-photo{display:flex;justify-content:center;align-items:center}.aero-detail .aero-intro-photo img:only-child{width:100%;max-width:430px;max-height:570px;height:auto;margin:0;object-fit:contain}.aero-detail .aero-gallery figure:last-child{grid-column:1/-1;width:100%;justify-self:center}.aero-detail .aero-gallery figure:last-child img{max-height:560px}@media(max-width:760px){.aero-detail .aero-intro{grid-template-columns:1fr}}
 
 .aero-detail .aero-gallery{display:flex!important;flex-direction:column;gap:18px;width:100%}.aero-detail .aero-gallery .aero-photo-pair{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:18px;width:100%;align-items:center}.aero-detail .aero-gallery .aero-photo-pair>figure{flex:1 1 0;width:0!important;min-width:0;margin:0!important}.aero-detail .aero-gallery .aero-photo-pair>figure img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}.aero-detail .aero-gallery .aero-team-photo{width:100%}.aero-detail .aero-gallery .aero-team-photo img{max-height:560px;object-fit:contain}@media(max-width:760px){.aero-detail .aero-gallery .aero-photo-pair{gap:12px}}
-.project-full-link::after{content:"";position:absolute;inset:0;z-index:2}.project:focus-within{outline:2px solid #aaa;outline-offset:3px}</style>
+.project-full-link::after{content:"";position:absolute;inset:0;z-index:2}.project:focus-within{outline:2px solid #aaa;outline-offset:3px}.gallery.wind-chime-gallery{grid-template-columns:minmax(0,1fr);gap:24px}.wind-chime-gallery img{display:block;width:100%;height:auto;object-fit:contain}.wind-chime-gallery figcaption{margin-top:8px}</style>
 </head>
 <body>
 <header>
@@ -256,7 +256,7 @@ function renderProjects(){
 }
 function show(i){
   let p=projects[i];
-  document.getElementById('detailContent').innerHTML=`<div class="tag">${esc(p.org)} · ${esc(p.category)}</div><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p><h3>My contribution</h3><ul>${p.contributions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Project visuals</h3><div class="gallery">${p.gallery.map(g=>`<figure>${g.src?`<img src="${esc(g.src)}" alt="${esc(g.caption)}">`:`<div class="slot">Add approved image here</div>`}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>${p.skills.length?`<h3>Skills applied</h3><div class="skills">${p.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}`;
+  document.getElementById('detailContent').innerHTML=`<div class="tag">${esc(p.org)} · ${esc(p.category)}</div><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p><h3>My contribution</h3><ul>${p.contributions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Project visuals</h3><div class="gallery${p.title==='3D-Printed Wind Chime'?' wind-chime-gallery':''}">${p.gallery.map(g=>`<figure>${g.src?`<img src="${esc(g.src)}" alt="${esc(g.caption)}">`:`<div class="slot">Add approved image here</div>`}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>${p.skills.length?`<h3>Skills applied</h3><div class="skills">${p.skills.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}`;
   document.getElementById('detail').showModal();
 }
 document.getElementById('close').onclick=()=>document.getElementById('detail').close();
